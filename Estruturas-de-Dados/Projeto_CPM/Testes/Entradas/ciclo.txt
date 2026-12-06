@@ -1,0 +1,4 @@
+# ciclo C -> E -> C (aceito na leitura; sera detectado pelo Kahn na Fase 4)
+A ; Levantamento de requisitos ; 3 ;
+C ; Projeto do sistema ; 4 ; A,E
+E ; Implementacao ; 3 ; C

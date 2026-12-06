@@ -1,0 +1,6 @@
+# dois caminhos criticos: A -> B -> D e A -> C -> D
+# id ; descricao ; duracao ; dependencias
+A ; Inicio ; 2 ;
+B ; Ramo 1 ; 3 ; A
+C ; Ramo 2 ; 3 ; A
+D ; Fim ; 1 ; B,C

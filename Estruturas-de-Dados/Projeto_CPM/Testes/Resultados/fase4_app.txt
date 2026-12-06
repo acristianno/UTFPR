@@ -1,0 +1,112 @@
+# Fase 4 - execucoes reais do ProjetoApp (build -O2)
+
+$ ./build/ProjetoApp Testes/exemplo_enunciado.txt
+Projeto carregado com sucesso!
+
+Tarefas: 6
+Dependencias: 6
+
+Ordenacao topologica:
+A -> B -> C -> D -> E -> F
+
+Projeto viavel: nenhuma dependencia circular.
+[codigo de saida: 0]
+
+$ ./build/ProjetoApp Testes/Entradas/fora_de_ordem.txt
+Projeto carregado com sucesso!
+
+Tarefas: 6
+Dependencias: 6
+
+Ordenacao topologica:
+A -> B -> C -> D -> E -> F
+
+Projeto viavel: nenhuma dependencia circular.
+[codigo de saida: 0]
+
+$ ./build/ProjetoApp Testes/Entradas/ciclo.txt
+Projeto carregado com sucesso!
+
+Tarefas: 3
+Dependencias: 3
+
+ERRO: projeto inviavel.
+Foi encontrada uma dependencia circular.
+Tarefas que nao puderam ser ordenadas: 2 de 3
+
+Ciclo: C -> E -> C
+[codigo de saida: 4]
+
+$ ./build/ProjetoApp Testes/Entradas/autodependencia.txt
+Projeto carregado com sucesso!
+
+Tarefas: 3
+Dependencias: 3
+
+ERRO: projeto inviavel.
+Foi encontrada uma dependencia circular.
+Tarefas que nao puderam ser ordenadas: 2 de 3
+
+Ciclo: B -> B
+[codigo de saida: 4]
+
+$ ./build/ProjetoApp Testes/Entradas/ciclo_bloqueado.txt
+Projeto carregado com sucesso!
+
+Tarefas: 5
+Dependencias: 5
+
+ERRO: projeto inviavel.
+Foi encontrada uma dependencia circular.
+Tarefas que nao puderam ser ordenadas: 4 de 5
+
+Ciclo: B -> C -> D -> B
+[codigo de saida: 4]
+
+$ ./build/ProjetoApp Testes/Entradas/ciclo.txt --resumo
+Projeto carregado com sucesso!
+
+Tarefas: 3
+Dependencias: 3
+Tempo de carregamento: 0.0004 s (tarefas 0.0004 s, dependencias 0.0000 s)
+Tempo da ordenacao topologica (com identificacao do ciclo): 0.0000 s
+
+ERRO: projeto inviavel.
+Foi encontrada uma dependencia circular.
+Tarefas que nao puderam ser ordenadas: 2 de 3
+
+Ciclo: C -> E -> C
+[codigo de saida: 4]
+
+$ ./build/ProjetoApp build/projeto_100000.txt --resumo
+Projeto carregado com sucesso!
+
+Tarefas: 100000
+Dependencias: 299994
+Tempo de carregamento: 1.7131 s (tarefas 0.5472 s, dependencias 1.1659 s)
+Tempo da ordenacao topologica: 0.1520 s
+
+Ordenacao topologica (100000 tarefas; listagem abreviada):
+T1 -> T2 -> T3 -> T4 -> T10 -> T5 -> T6 -> T7 -> T8 -> ... -> T88078
+
+Projeto viavel: nenhuma dependencia circular.
+[codigo de saida: 0]
+
+$ ./build/ProjetoApp Testes/Entradas/invalido_dependencia.txt
+Erro ao carregar o projeto: Linha 4: tarefa 'D' depende de 'X', que nao existe
+[codigo de saida: 1]
+
+$ ./build/ProjetoApp build/anel_100000.txt --resumo   (arquivo gerado com awk: Ti depende de T(i-1), T1 de T100000)
+Projeto carregado com sucesso!
+
+Tarefas: 100000
+Dependencias: 100000
+Tempo de carregamento: 0.5325 s (tarefas 0.3722 s, dependencias 0.1602 s)
+Tempo da ordenacao topologica (com identificacao do ciclo): 0.0300 s
+
+ERRO: projeto inviavel.
+Foi encontrada uma dependencia circular.
+Tarefas que nao puderam ser ordenadas: 100000 de 100000
+
+Ciclo (100000 tarefas; listagem abreviada): T1 -> T2 -> T3 -> T4 -> T5 -> T6 -> T7 -> T8 -> T9 -> ... -> T1
+[codigo de saida: 4]

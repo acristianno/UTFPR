@@ -1,0 +1,26 @@
+# Estudo de caso (Fase 7): desenvolvimento de uma plataforma de rastreamento
+# veicular (software + integracao IoT com rastreadores GPS).
+# Atividades baseadas em projetos reais desse tipo; as DURACOES (em dias)
+# sao ESTIMATIVAS para fins academicos, nao medicoes historicas.
+# 18 tarefas (vertices), 24 dependencias (arestas), sem ciclos.
+# Modelagem e justificativas: Documentacao/ARQUITETURA.md, secao 4.9.
+#
+# id ; descricao ; duracao (dias) ; dependencias (separadas por virgula)
+A ; Levantamento de requisitos ; 3 ;
+B ; Definicao da arquitetura ; 2 ; A
+C ; Escolha do rastreador ; 2 ; A
+D ; Prototipacao da interface ; 4 ; A
+E ; Modelagem do banco de dados ; 3 ; B
+F ; Configuracao da infraestrutura ; 2 ; B
+G ; Estudo do protocolo GT06 ; 3 ; C
+H ; Desenvolvimento do backend ; 6 ; E,F
+I ; Implementacao do servidor TCP ; 5 ; G,F
+J ; Desenvolvimento do aplicativo ; 6 ; D,B
+K ; Integracao do rastreador ; 3 ; I
+L ; Implementacao da API ; 4 ; H
+M ; Integracao do aplicativo ; 4 ; J,L
+N ; Monitoramento em tempo real ; 3 ; K,M
+O ; Implementacao do bloqueio ; 3 ; K,L
+P ; Testes de integracao ; 4 ; N,O
+Q ; Correcao de defeitos ; 3 ; P
+R ; Implantacao final ; 2 ; Q

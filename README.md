@@ -10,7 +10,7 @@ Organizar os projetos acadêmicos por disciplina, documentar as soluções desen
 
 | Disciplina | Projeto | Linguagem | Situação |
 |---|---|---|---|
-| Estruturas de Dados | Gerenciador de Projetos com Caminho Crítico (CPM) | C | Implementação concluída; publicação pendente |
+| Estruturas de Dados | [Gerenciador de Projetos com Caminho Crítico (CPM)](Estruturas-de-Dados/Projeto_CPM/) | C | Implementação concluída e publicada; relatório acadêmico em elaboração |
 
 ## Organização
 

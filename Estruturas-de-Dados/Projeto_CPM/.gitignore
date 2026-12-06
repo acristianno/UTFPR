@@ -1,0 +1,23 @@
+# Projeto CPM (C) - arquivos gerados que nao devem ser versionados
+
+# saida da compilacao, projetos gerados (1k a 100k) e relatorios de teste
+build/
+
+# executaveis e objetos
+*.exe
+*.o
+*.obj
+*.out
+
+# temporarios
+*.tmp
+*~
+*.swp
+
+# configuracoes pessoais de IDE e editores
+.vscode/
+.idea/
+*.cbp
+*.layout
+*.depend
+.claude/

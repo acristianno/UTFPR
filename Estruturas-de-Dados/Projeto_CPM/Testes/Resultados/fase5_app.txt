@@ -1,0 +1,57 @@
+Projeto carregado com sucesso!
+
+Tarefas: 6
+Dependencias: 6
+
+Ordenacao topologica:
+A -> B -> C -> D -> E -> F
+
+Projeto viavel: nenhuma dependencia circular.
+
+Resultado CPM:
+
+Tarefa   ES   EF   LS   LF   Folga   Critica
+A         0    3    0    3       0       Sim
+B         0    2    3    5       3       Nao
+C         3    7    3    7       0       Sim
+D         3    5    5    7       2       Nao
+E         7   10    7   10       0       Sim
+F        10   11   10   11       0       Sim
+
+Duracao total: 11 unidades de tempo
+Tarefas criticas: 4
+Tarefas nao criticas: 2
+[codigo de saida: 0]
+Projeto carregado com sucesso!
+
+Tarefas: 3
+Dependencias: 3
+
+ERRO: projeto inviavel.
+Foi encontrada uma dependencia circular.
+Tarefas que nao puderam ser ordenadas: 2 de 3
+
+Ciclo: C -> E -> C
+[codigo de saida: 4]
+Projeto carregado com sucesso!
+
+Tarefas: 4
+Dependencias: 2
+
+Ordenacao topologica:
+A -> D -> B -> C
+
+Projeto viavel: nenhuma dependencia circular.
+
+Resultado CPM:
+
+Tarefa         ES         EF         LS         LF      Folga   Critica
+A               0 2147483647          0 2147483647          0       Sim
+B      2147483647 4294967294 2147483647 4294967294          0       Sim
+C      4294967294 6442450941 4294967294 6442450941          0       Sim
+D               0          0 6442450941 6442450941 6442450941       Nao
+
+Duracao total: 6442450941 unidades de tempo
+Tarefas criticas: 3
+Tarefas nao criticas: 1
+[codigo de saida: 0]

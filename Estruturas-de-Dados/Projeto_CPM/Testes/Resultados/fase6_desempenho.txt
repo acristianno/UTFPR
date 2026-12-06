@@ -1,0 +1,103 @@
+Rodada 1
+./build/desempenhoCaminhosCriticos.exe 1000 10000 50000 100000
+Caminhos criticos: contagem (DP) e enumeracao (DFS iterativa)
+mediana de 5 repeticoes, segundos; -O2; sem impressao nos trechos medidos
+
+A) projetos gerados (E ~ 3V)
+      V       E  carregar     kahn      cpm   validar   contagem   enumerar  caminhos  maior  cont us/V+E  enum us/V+E
+   1000    2994    0.0041   0.0001   0.0001  0.000028   0.000041   0.000042         1     33       0.0101       0.0105
+  10000   29994    0.0586   0.0048   0.0036  0.001557   0.001556   0.001959         4     45       0.0389       0.0490
+  50000  149994    0.7965   0.0559   0.0890  0.037678   0.033734   0.037236         1     62       0.1687       0.1862
+ 100000  299994    1.5242   0.1197   0.1668  0.074598   0.073865   0.074669         1     56       0.1847       0.1867
+
+B) escadas: k ramificacoes binarias, 2^k caminhos de 2k+1 tarefas (V = 3k+1, E = 4k)
+  k     V  caminhos   contagem   enumerar   us/caminho  ns/vertice  pilhaCap4  pilha/vetor   aloc.pilha    esc.bytes
+ 10    31      1024   0.000011   0.000046       0.0449        2.14   0.000797        17.32        12278       140205  (enumerar+escrever 0.0061 s)
+ 12    37      4096   0.000016   0.000154       0.0377        1.51   0.005246        34.01        49142       678829  (enumerar+escrever 0.0243 s)
+ 14    43     16384   0.000016   0.000945       0.0577        1.99   0.018917        20.01       196598      3183774  (enumerar+escrever 0.0798 s)
+ 16    49     65536   0.000016   0.003898       0.0595        1.80   0.059649        15.30       786422     14603422  (enumerar+escrever 0.3972 s)
+ 18    55    262144   0.000006   0.010660       0.0407        1.10   0.471779        44.26      3145718            -  (escrita nao medida)
+ 20    61   1048576   0.000009   0.065266       0.0622        1.52   0.992348        15.20     12582902            -  (escrita nao medida)
+
+C) cadeia de 100.000 tarefas (1 caminho critico de 100.000 vertices)
+   caminhos 1, comprimento 100000; contagem 0.015424 s; enumeracao 0.025931 s
+
+D) contagens impraticaveis de enumerar (so contagem)
+   2^30: V = 91; contagem 1073741824; 0.000003 s
+   2^63: V = 190; contagem 9223372036854775808; 0.000008 s
+   2^64: V = 193; contagem mais de 18446744073709551615 (excede o limite representavel); 0.000008 s
+./build/ProjetoApp.exe build/projeto_100000.txt --resumo
+Projeto carregado com sucesso!
+
+Tarefas: 100000
+Dependencias: 299994
+Tempo de carregamento: 0.9912 s (tarefas 0.2953 s, dependencias 0.6960 s)
+Tempo da ordenacao topologica: 0.0801 s
+
+Ordenacao topologica (100000 tarefas; listagem abreviada):
+T1 -> T2 -> T3 -> T4 -> T10 -> T5 -> T6 -> T7 -> T8 -> ... -> T88078
+
+Projeto viavel: nenhuma dependencia circular.
+
+Tempo do CPM: 0.1229 s
+
+Resultado CPM (resumo):
+
+Duracao total: 378 unidades de tempo
+Tarefas criticas: 56
+Tarefas nao criticas: 99944
+
+Tempo da contagem de caminhos criticos: 0.0545 s
+Caminhos criticos (contados, nao listados): 1
+
+Rodada 2 (seguida)
+./build/desempenhoCaminhosCriticos.exe 1000 10000 50000 100000
+Caminhos criticos: contagem (DP) e enumeracao (DFS iterativa)
+mediana de 5 repeticoes, segundos; -O2; sem impressao nos trechos medidos
+
+A) projetos gerados (E ~ 3V)
+      V       E  carregar     kahn      cpm   validar   contagem   enumerar  caminhos  maior  cont us/V+E  enum us/V+E
+   1000    2994    0.0041   0.0001   0.0001  0.000030   0.000044   0.000047         1     33       0.0110       0.0118
+  10000   29994    0.0578   0.0032   0.0033  0.001842   0.001943   0.002570         4     45       0.0486       0.0643
+  50000  149994    0.4319   0.0363   0.0544  0.027063   0.024760   0.026678         1     62       0.1238       0.1334
+ 100000  299994    1.4999   0.1203   0.1761  0.069083   0.074438   0.072796         1     56       0.1861       0.1820
+
+B) escadas: k ramificacoes binarias, 2^k caminhos de 2k+1 tarefas (V = 3k+1, E = 4k)
+  k     V  caminhos   contagem   enumerar   us/caminho  ns/vertice  pilhaCap4  pilha/vetor   aloc.pilha    esc.bytes
+ 10    31      1024   0.000013   0.000048       0.0473        2.25   0.000785        16.22        12278       140205  (enumerar+escrever 0.0063 s)
+ 12    37      4096   0.000015   0.000147       0.0359        1.43   0.004462        30.38        49142       678829  (enumerar+escrever 0.0243 s)
+ 14    43     16384   0.000013   0.000783       0.0478        1.65   0.020756        26.52       196598      3183774  (enumerar+escrever 0.0969 s)
+ 16    49     65536   0.000024   0.003576       0.0546        1.65   0.057770        16.16       786422     14603422  (enumerar+escrever 0.3763 s)
+ 18    55    262144   0.000007   0.014551       0.0555        1.50   0.443599        30.49      3145718            -  (escrita nao medida)
+ 20    61   1048576   0.000006   0.058153       0.0555        1.35   0.977251        16.80     12582902            -  (escrita nao medida)
+
+C) cadeia de 100.000 tarefas (1 caminho critico de 100.000 vertices)
+   caminhos 1, comprimento 100000; contagem 0.019622 s; enumeracao 0.031358 s
+
+D) contagens impraticaveis de enumerar (so contagem)
+   2^30: V = 91; contagem 1073741824; 0.000006 s
+   2^63: V = 190; contagem 9223372036854775808; 0.000012 s
+   2^64: V = 193; contagem mais de 18446744073709551615 (excede o limite representavel); 0.000014 s
+./build/ProjetoApp.exe build/projeto_100000.txt --resumo
+Projeto carregado com sucesso!
+
+Tarefas: 100000
+Dependencias: 299994
+Tempo de carregamento: 1.0154 s (tarefas 0.2931 s, dependencias 0.7223 s)
+Tempo da ordenacao topologica: 0.0893 s
+
+Ordenacao topologica (100000 tarefas; listagem abreviada):
+T1 -> T2 -> T3 -> T4 -> T10 -> T5 -> T6 -> T7 -> T8 -> ... -> T88078
+
+Projeto viavel: nenhuma dependencia circular.
+
+Tempo do CPM: 0.1442 s
+
+Resultado CPM (resumo):
+
+Duracao total: 378 unidades de tempo
+Tarefas criticas: 56
+Tarefas nao criticas: 99944
+
+Tempo da contagem de caminhos criticos: 0.0703 s
+Caminhos criticos (contados, nao listados): 1

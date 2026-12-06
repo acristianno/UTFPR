@@ -1,0 +1,779 @@
+# Fase 8 (RF6) - saidas reais do ProjetoApp (build -O2, GCC 14.2.0), 2026-12-05
+# Linhas 'Tempo ...' variam entre execucoes. stdout e stderr juntos; '[saida N]' = codigo de saida.
+
+================================================================
+$ ./build/ProjetoApp Testes/exemplo_enunciado.txt --atraso D 3
+================================================================
+Projeto carregado com sucesso!
+
+Tarefas: 6
+Dependencias: 6
+
+Ordenacao topologica:
+A -> B -> C -> D -> E -> F
+
+Projeto viavel: nenhuma dependencia circular.
+
+========================================
+          SIMULACAO DE ATRASO
+========================================
+
+Tarefa: D - Instalacao da rede
+
+Duracao anterior: 2
+Atraso aplicado:  3
+Nova duracao:     5
+
+Folga anterior:   2
+Folga simulada:   0
+
+IMPACTO NO PROJETO
+
+Prazo anterior: 11
+Novo prazo:     12
+Aumento:        1
+
+Prazo final mudou: SIM
+Caminhos criticos mudaram: SIM
+
+TEMPOS ALTERADOS (antes -> depois): 5 de 6 tarefa(s)
+
+Tarefa   ES         EF         Folga
+B         0 -> 0     2 -> 2     3 -> 1
+C         3 -> 3     7 -> 7     0 -> 1
+D         3 -> 3     5 -> 8     2 -> 0
+E         7 -> 8    10 -> 11    0 -> 0
+F        10 -> 11   11 -> 12    0 -> 0
+
+CAMINHOS CRITICOS ANTES
+
+Caminho 1: A -> C -> E -> F
+Duracao: 11
+
+Total: 1
+
+CAMINHOS CRITICOS DEPOIS
+
+Caminho 1: A -> D -> E -> F
+Duracao: 12
+
+Total: 1
+
+MUDANCAS NAS TAREFAS CRITICAS
+
+Tarefas criticas antes:   4
+Tarefas criticas depois:  4
+Tornaram-se criticas (1): D
+Deixaram de ser criticas (1): C
+
+Planejamento anterior preservado (duracao de D restaurada para 2).
+========================================
+[saida 0]
+
+================================================================
+$ ./build/ProjetoApp Testes/exemplo_enunciado.txt --atraso D 2 --resumo
+================================================================
+Projeto carregado com sucesso!
+
+Tarefas: 6
+Dependencias: 6
+Tempo de carregamento: 0.0006 s (tarefas 0.0006 s, dependencias 0.0000 s)
+Tempo da ordenacao topologica: 0.0000 s
+
+Ordenacao topologica:
+A -> B -> C -> D -> E -> F
+
+Projeto viavel: nenhuma dependencia circular.
+
+Tempo do CPM: 0.0000 s
+Tempo da simulacao (validacao, recalculo do CPM, contagens e comparacoes): 0.0000 s
+
+========================================
+          SIMULACAO DE ATRASO
+========================================
+
+Tarefa: D - Instalacao da rede
+
+Duracao anterior: 2
+Atraso aplicado:  2
+Nova duracao:     4
+
+Folga anterior:   2
+Folga simulada:   0
+
+IMPACTO NO PROJETO
+
+Prazo anterior: 11
+Novo prazo:     11
+Aumento:        0
+
+Prazo final mudou: NAO
+Caminhos criticos mudaram: SIM
+
+Tarefas com tempos alterados: 2 de 6
+
+CAMINHOS CRITICOS (contados, nao listados)
+
+Antes:  1
+Depois: 2
+
+MUDANCAS NAS TAREFAS CRITICAS
+
+Tarefas criticas antes:   4
+Tarefas criticas depois:  5
+Tornaram-se criticas:     1
+Deixaram de ser criticas: 0
+
+Planejamento anterior preservado (duracao de D restaurada para 2).
+========================================
+[saida 0]
+
+================================================================
+$ ./build/ProjetoApp Testes/exemplo_enunciado.txt --atraso B 4
+================================================================
+Projeto carregado com sucesso!
+
+Tarefas: 6
+Dependencias: 6
+
+Ordenacao topologica:
+A -> B -> C -> D -> E -> F
+
+Projeto viavel: nenhuma dependencia circular.
+
+========================================
+          SIMULACAO DE ATRASO
+========================================
+
+Tarefa: B - Compra de equipamentos
+
+Duracao anterior: 2
+Atraso aplicado:  4
+Nova duracao:     6
+
+Folga anterior:   3
+Folga simulada:   0
+
+IMPACTO NO PROJETO
+
+Prazo anterior: 11
+Novo prazo:     12
+Aumento:        1
+
+Prazo final mudou: SIM
+Caminhos criticos mudaram: SIM
+
+TEMPOS ALTERADOS (antes -> depois): 6 de 6 tarefa(s)
+
+Tarefa   ES         EF         Folga
+A         0 -> 0     3 -> 3     0 -> 1
+B         0 -> 0     2 -> 6     3 -> 0
+C         3 -> 3     7 -> 7     0 -> 1
+D         3 -> 6     5 -> 8     2 -> 0
+E         7 -> 8    10 -> 11    0 -> 0
+F        10 -> 11   11 -> 12    0 -> 0
+
+CAMINHOS CRITICOS ANTES
+
+Caminho 1: A -> C -> E -> F
+Duracao: 11
+
+Total: 1
+
+CAMINHOS CRITICOS DEPOIS
+
+Caminho 1: B -> D -> E -> F
+Duracao: 12
+
+Total: 1
+
+MUDANCAS NAS TAREFAS CRITICAS
+
+Tarefas criticas antes:   4
+Tarefas criticas depois:  4
+Tornaram-se criticas (2): B, D
+Deixaram de ser criticas (2): A, C
+
+Planejamento anterior preservado (duracao de B restaurada para 2).
+========================================
+[saida 0]
+
+================================================================
+$ ./build/ProjetoApp Testes/exemplo_enunciado.txt --atraso C 2 --resumo
+================================================================
+Projeto carregado com sucesso!
+
+Tarefas: 6
+Dependencias: 6
+Tempo de carregamento: 0.0006 s (tarefas 0.0006 s, dependencias 0.0000 s)
+Tempo da ordenacao topologica: 0.0000 s
+
+Ordenacao topologica:
+A -> B -> C -> D -> E -> F
+
+Projeto viavel: nenhuma dependencia circular.
+
+Tempo do CPM: 0.0000 s
+Tempo da simulacao (validacao, recalculo do CPM, contagens e comparacoes): 0.0000 s
+
+========================================
+          SIMULACAO DE ATRASO
+========================================
+
+Tarefa: C - Projeto do sistema
+
+Duracao anterior: 4
+Atraso aplicado:  2
+Nova duracao:     6
+
+Folga anterior:   0
+Folga simulada:   0
+
+IMPACTO NO PROJETO
+
+Prazo anterior: 11
+Novo prazo:     13
+Aumento:        2
+
+Prazo final mudou: SIM
+Caminhos criticos mudaram: NAO
+
+Tarefas com tempos alterados: 5 de 6
+
+CAMINHOS CRITICOS (contados, nao listados)
+
+Antes:  1
+Depois: 1
+
+MUDANCAS NAS TAREFAS CRITICAS
+
+Tarefas criticas antes:   4
+Tarefas criticas depois:  4
+Tornaram-se criticas:     0
+Deixaram de ser criticas: 0
+
+Planejamento anterior preservado (duracao de C restaurada para 4).
+========================================
+[saida 0]
+
+================================================================
+$ ./build/ProjetoApp Testes/Entradas/projeto_rastreamento.txt --atraso F 0
+================================================================
+Projeto carregado com sucesso!
+
+Tarefas: 18
+Dependencias: 24
+
+Ordenacao topologica:
+A -> B -> C -> D -> E -> F -> G -> J -> H -> I -> L -> K -> M -> O -> N -> P -> Q -> R
+
+Projeto viavel: nenhuma dependencia circular.
+
+========================================
+          SIMULACAO DE ATRASO
+========================================
+
+Tarefa: F - Configuracao da infraestrutura
+
+Duracao anterior: 2
+Atraso aplicado:  0
+Nova duracao:     2
+
+Folga anterior:   1
+Folga simulada:   1
+
+IMPACTO NO PROJETO
+
+Prazo anterior: 34
+Novo prazo:     34
+Aumento:        0
+
+Prazo final mudou: NAO
+Caminhos criticos mudaram: NAO
+
+TEMPOS ALTERADOS (antes -> depois): 0 de 18 tarefa(s)
+
+Nenhuma tarefa teve os tempos alterados.
+
+CAMINHOS CRITICOS ANTES
+
+Caminho 1: A -> B -> E -> H -> L -> M -> N -> P -> Q -> R
+Duracao: 34
+
+Total: 1
+
+CAMINHOS CRITICOS DEPOIS
+
+Caminho 1: A -> B -> E -> H -> L -> M -> N -> P -> Q -> R
+Duracao: 34
+
+Total: 1
+
+MUDANCAS NAS TAREFAS CRITICAS
+
+Tarefas criticas antes:   10
+Tarefas criticas depois:  10
+Tornaram-se criticas (0): nenhuma
+Deixaram de ser criticas (0): nenhuma
+
+Planejamento anterior preservado (duracao de F restaurada para 2).
+========================================
+[saida 0]
+
+================================================================
+$ ./build/ProjetoApp Testes/Entradas/projeto_rastreamento.txt --atraso F 1
+================================================================
+Projeto carregado com sucesso!
+
+Tarefas: 18
+Dependencias: 24
+
+Ordenacao topologica:
+A -> B -> C -> D -> E -> F -> G -> J -> H -> I -> L -> K -> M -> O -> N -> P -> Q -> R
+
+Projeto viavel: nenhuma dependencia circular.
+
+========================================
+          SIMULACAO DE ATRASO
+========================================
+
+Tarefa: F - Configuracao da infraestrutura
+
+Duracao anterior: 2
+Atraso aplicado:  1
+Nova duracao:     3
+
+Folga anterior:   1
+Folga simulada:   0
+
+IMPACTO NO PROJETO
+
+Prazo anterior: 34
+Novo prazo:     34
+Aumento:        0
+
+Prazo final mudou: NAO
+Caminhos criticos mudaram: SIM
+
+TEMPOS ALTERADOS (antes -> depois): 1 de 18 tarefa(s)
+
+Tarefa   ES         EF         Folga
+F         5 -> 5     7 -> 8     1 -> 0
+
+CAMINHOS CRITICOS ANTES
+
+Caminho 1: A -> B -> E -> H -> L -> M -> N -> P -> Q -> R
+Duracao: 34
+
+Total: 1
+
+CAMINHOS CRITICOS DEPOIS
+
+Caminho 1: A -> B -> E -> H -> L -> M -> N -> P -> Q -> R
+Caminho 2: A -> B -> F -> H -> L -> M -> N -> P -> Q -> R
+Duracao: 34
+
+Total: 2
+
+MUDANCAS NAS TAREFAS CRITICAS
+
+Tarefas criticas antes:   10
+Tarefas criticas depois:  11
+Tornaram-se criticas (1): F
+Deixaram de ser criticas (0): nenhuma
+
+Planejamento anterior preservado (duracao de F restaurada para 2).
+========================================
+[saida 0]
+
+================================================================
+$ ./build/ProjetoApp Testes/Entradas/projeto_rastreamento.txt --atraso F 2
+================================================================
+Projeto carregado com sucesso!
+
+Tarefas: 18
+Dependencias: 24
+
+Ordenacao topologica:
+A -> B -> C -> D -> E -> F -> G -> J -> H -> I -> L -> K -> M -> O -> N -> P -> Q -> R
+
+Projeto viavel: nenhuma dependencia circular.
+
+========================================
+          SIMULACAO DE ATRASO
+========================================
+
+Tarefa: F - Configuracao da infraestrutura
+
+Duracao anterior: 2
+Atraso aplicado:  2
+Nova duracao:     4
+
+Folga anterior:   1
+Folga simulada:   0
+
+IMPACTO NO PROJETO
+
+Prazo anterior: 34
+Novo prazo:     35
+Aumento:        1
+
+Prazo final mudou: SIM
+Caminhos criticos mudaram: SIM
+
+TEMPOS ALTERADOS (antes -> depois): 16 de 18 tarefa(s)
+
+Tarefa   ES         EF         Folga
+C         3 -> 3     5 -> 5     6 -> 7
+D         3 -> 3     7 -> 7     5 -> 6
+E         5 -> 5     8 -> 8     0 -> 1
+F         5 -> 5     7 -> 9     1 -> 0
+G         5 -> 5     8 -> 8     6 -> 7
+J         7 -> 7    13 -> 13    5 -> 6
+H         8 -> 9    14 -> 15    0 -> 0
+I         8 -> 9    13 -> 14    6 -> 6
+L        14 -> 15   18 -> 19    0 -> 0
+K        13 -> 14   16 -> 17    6 -> 6
+M        18 -> 19   22 -> 23    0 -> 0
+O        18 -> 19   21 -> 22    4 -> 4
+N        22 -> 23   25 -> 26    0 -> 0
+P        25 -> 26   29 -> 30    0 -> 0
+Q        29 -> 30   32 -> 33    0 -> 0
+R        32 -> 33   34 -> 35    0 -> 0
+
+CAMINHOS CRITICOS ANTES
+
+Caminho 1: A -> B -> E -> H -> L -> M -> N -> P -> Q -> R
+Duracao: 34
+
+Total: 1
+
+CAMINHOS CRITICOS DEPOIS
+
+Caminho 1: A -> B -> F -> H -> L -> M -> N -> P -> Q -> R
+Duracao: 35
+
+Total: 1
+
+MUDANCAS NAS TAREFAS CRITICAS
+
+Tarefas criticas antes:   10
+Tarefas criticas depois:  10
+Tornaram-se criticas (1): F
+Deixaram de ser criticas (1): E
+
+Planejamento anterior preservado (duracao de F restaurada para 2).
+========================================
+[saida 0]
+
+================================================================
+$ ./build/ProjetoApp Testes/Entradas/projeto_rastreamento.txt --atraso H 3
+================================================================
+Projeto carregado com sucesso!
+
+Tarefas: 18
+Dependencias: 24
+
+Ordenacao topologica:
+A -> B -> C -> D -> E -> F -> G -> J -> H -> I -> L -> K -> M -> O -> N -> P -> Q -> R
+
+Projeto viavel: nenhuma dependencia circular.
+
+========================================
+          SIMULACAO DE ATRASO
+========================================
+
+Tarefa: H - Desenvolvimento do backend
+
+Duracao anterior: 6
+Atraso aplicado:  3
+Nova duracao:     9
+
+Folga anterior:   0
+Folga simulada:   0
+
+IMPACTO NO PROJETO
+
+Prazo anterior: 34
+Novo prazo:     37
+Aumento:        3
+
+Prazo final mudou: SIM
+Caminhos criticos mudaram: NAO
+
+TEMPOS ALTERADOS (antes -> depois): 14 de 18 tarefa(s)
+
+Tarefa   ES         EF         Folga
+C         3 -> 3     5 -> 5     6 -> 9
+D         3 -> 3     7 -> 7     5 -> 8
+G         5 -> 5     8 -> 8     6 -> 9
+J         7 -> 7    13 -> 13    5 -> 8
+H         8 -> 8    14 -> 17    0 -> 0
+I         8 -> 8    13 -> 13    6 -> 9
+L        14 -> 17   18 -> 21    0 -> 0
+K        13 -> 13   16 -> 16    6 -> 9
+M        18 -> 21   22 -> 25    0 -> 0
+O        18 -> 21   21 -> 24    4 -> 4
+N        22 -> 25   25 -> 28    0 -> 0
+P        25 -> 28   29 -> 32    0 -> 0
+Q        29 -> 32   32 -> 35    0 -> 0
+R        32 -> 35   34 -> 37    0 -> 0
+
+CAMINHOS CRITICOS ANTES
+
+Caminho 1: A -> B -> E -> H -> L -> M -> N -> P -> Q -> R
+Duracao: 34
+
+Total: 1
+
+CAMINHOS CRITICOS DEPOIS
+
+Caminho 1: A -> B -> E -> H -> L -> M -> N -> P -> Q -> R
+Duracao: 37
+
+Total: 1
+
+MUDANCAS NAS TAREFAS CRITICAS
+
+Tarefas criticas antes:   10
+Tarefas criticas depois:  10
+Tornaram-se criticas (0): nenhuma
+Deixaram de ser criticas (0): nenhuma
+
+Planejamento anterior preservado (duracao de H restaurada para 6).
+========================================
+[saida 0]
+
+================================================================
+$ ./build/ProjetoApp Testes/Entradas/projeto_rastreamento.txt --atraso H 3 --resumo
+================================================================
+Projeto carregado com sucesso!
+
+Tarefas: 18
+Dependencias: 24
+Tempo de carregamento: 0.0007 s (tarefas 0.0007 s, dependencias 0.0000 s)
+Tempo da ordenacao topologica: 0.0000 s
+
+Ordenacao topologica (18 tarefas; listagem abreviada):
+A -> B -> C -> D -> E -> F -> G -> J -> H -> ... -> R
+
+Projeto viavel: nenhuma dependencia circular.
+
+Tempo do CPM: 0.0000 s
+Tempo da simulacao (validacao, recalculo do CPM, contagens e comparacoes): 0.0000 s
+
+========================================
+          SIMULACAO DE ATRASO
+========================================
+
+Tarefa: H - Desenvolvimento do backend
+
+Duracao anterior: 6
+Atraso aplicado:  3
+Nova duracao:     9
+
+Folga anterior:   0
+Folga simulada:   0
+
+IMPACTO NO PROJETO
+
+Prazo anterior: 34
+Novo prazo:     37
+Aumento:        3
+
+Prazo final mudou: SIM
+Caminhos criticos mudaram: NAO
+
+Tarefas com tempos alterados: 14 de 18
+
+CAMINHOS CRITICOS (contados, nao listados)
+
+Antes:  1
+Depois: 1
+
+MUDANCAS NAS TAREFAS CRITICAS
+
+Tarefas criticas antes:   10
+Tarefas criticas depois:  10
+Tornaram-se criticas:     0
+Deixaram de ser criticas: 0
+
+Planejamento anterior preservado (duracao de H restaurada para 6).
+========================================
+[saida 0]
+
+================================================================
+$ ./build/ProjetoApp build/projeto_100000.txt --atraso T50000 1000 --resumo
+================================================================
+Projeto carregado com sucesso!
+
+Tarefas: 100000
+Dependencias: 299994
+Tempo de carregamento: 2.2399 s (tarefas 0.7661 s, dependencias 1.4738 s)
+Tempo da ordenacao topologica: 0.1601 s
+
+Ordenacao topologica (100000 tarefas; listagem abreviada):
+T1 -> T2 -> T3 -> T4 -> T10 -> T5 -> T6 -> T7 -> T8 -> ... -> T88078
+
+Projeto viavel: nenhuma dependencia circular.
+
+Tempo do CPM: 0.2140 s
+Tempo da simulacao (validacao, recalculo do CPM, contagens e comparacoes): 0.4962 s
+
+========================================
+          SIMULACAO DE ATRASO
+========================================
+
+Tarefa: T50000 - Tarefa gerada 50000
+
+Duracao anterior: 8
+Atraso aplicado:  1000
+Nova duracao:     1008
+
+Folga anterior:   75
+Folga simulada:   0
+
+IMPACTO NO PROJETO
+
+Prazo anterior: 378
+Novo prazo:     1303
+Aumento:        925
+
+Prazo final mudou: SIM
+Caminhos criticos mudaram: SIM
+
+Tarefas com tempos alterados: 99620 de 100000
+
+CAMINHOS CRITICOS (contados, nao listados)
+
+Antes:  1
+Depois: 1
+
+MUDANCAS NAS TAREFAS CRITICAS
+
+Tarefas criticas antes:   56
+Tarefas criticas depois:  47
+Tornaram-se criticas:     5
+Deixaram de ser criticas: 14
+
+Planejamento anterior preservado (duracao de T50000 restaurada para 8).
+========================================
+[saida 0]
+
+================================================================
+$ ./build/ProjetoApp Testes/Entradas/ciclo.txt --atraso C 1
+================================================================
+Projeto carregado com sucesso!
+
+Tarefas: 3
+Dependencias: 3
+
+ERRO: projeto inviavel.
+Foi encontrada uma dependencia circular.
+Tarefas que nao puderam ser ordenadas: 2 de 3
+
+Ciclo: C -> E -> C
+[saida 4]
+
+================================================================
+$ ./build/ProjetoApp Testes/exemplo_enunciado.txt --atraso Z 3
+================================================================
+Erro: a tarefa "Z" nao existe no projeto (os ids diferenciam maiusculas de minusculas).
+Projeto carregado com sucesso!
+
+Tarefas: 6
+Dependencias: 6
+
+Ordenacao topologica:
+A -> B -> C -> D -> E -> F
+
+Projeto viavel: nenhuma dependencia circular.
+[saida 2]
+
+================================================================
+$ ./build/ProjetoApp Testes/exemplo_enunciado.txt --atraso D -1
+================================================================
+Erro: atraso negativo "-1": o atraso deve ser um inteiro >= 0.
+Uso: ProjetoApp <arquivo> [--resumo | --gantt | --html <saida.html>]
+     ProjetoApp <arquivo> --atraso <ID> <k> [--resumo]
+  (sem opcao)    relatorio: tabela ordenada por ES, totais e todos os caminhos criticos
+  --gantt        relatorio + diagrama de Gantt em texto
+  --html <saida> gera um relatorio HTML (tabela, Gantt em SVG, caminhos criticos)
+  --resumo       nao lista as tarefas nem os caminhos criticos (so os conta)
+  --atraso ID k  simula a tarefa ID atrasar k unidades (k inteiro >= 0): novo prazo,
+                 caminhos criticos antes e depois; o planejamento nao e alterado
+[saida 2]
+
+================================================================
+$ ./build/ProjetoApp Testes/exemplo_enunciado.txt --atraso D 3abc
+================================================================
+Erro: atraso invalido "3abc": informe um inteiro >= 0 (ex.: 3).
+Uso: ProjetoApp <arquivo> [--resumo | --gantt | --html <saida.html>]
+     ProjetoApp <arquivo> --atraso <ID> <k> [--resumo]
+  (sem opcao)    relatorio: tabela ordenada por ES, totais e todos os caminhos criticos
+  --gantt        relatorio + diagrama de Gantt em texto
+  --html <saida> gera um relatorio HTML (tabela, Gantt em SVG, caminhos criticos)
+  --resumo       nao lista as tarefas nem os caminhos criticos (so os conta)
+  --atraso ID k  simula a tarefa ID atrasar k unidades (k inteiro >= 0): novo prazo,
+                 caminhos criticos antes e depois; o planejamento nao e alterado
+[saida 2]
+
+================================================================
+$ ./build/ProjetoApp Testes/exemplo_enunciado.txt --atraso D 2147483648
+================================================================
+Erro: atraso "2147483648" acima do limite (2147483647).
+Uso: ProjetoApp <arquivo> [--resumo | --gantt | --html <saida.html>]
+     ProjetoApp <arquivo> --atraso <ID> <k> [--resumo]
+  (sem opcao)    relatorio: tabela ordenada por ES, totais e todos os caminhos criticos
+  --gantt        relatorio + diagrama de Gantt em texto
+  --html <saida> gera um relatorio HTML (tabela, Gantt em SVG, caminhos criticos)
+  --resumo       nao lista as tarefas nem os caminhos criticos (so os conta)
+  --atraso ID k  simula a tarefa ID atrasar k unidades (k inteiro >= 0): novo prazo,
+                 caminhos criticos antes e depois; o planejamento nao e alterado
+[saida 2]
+
+================================================================
+$ ./build/ProjetoApp Testes/exemplo_enunciado.txt --atraso D 2147483646
+================================================================
+Erro: o atraso 2147483646 faria a duracao da tarefa D (2) ultrapassar o limite de 2147483647.
+Projeto carregado com sucesso!
+
+Tarefas: 6
+Dependencias: 6
+
+Ordenacao topologica:
+A -> B -> C -> D -> E -> F
+
+Projeto viavel: nenhuma dependencia circular.
+[saida 2]
+
+================================================================
+$ ./build/ProjetoApp Testes/exemplo_enunciado.txt --atraso D
+================================================================
+Uso: ProjetoApp <arquivo> [--resumo | --gantt | --html <saida.html>]
+     ProjetoApp <arquivo> --atraso <ID> <k> [--resumo]
+  (sem opcao)    relatorio: tabela ordenada por ES, totais e todos os caminhos criticos
+  --gantt        relatorio + diagrama de Gantt em texto
+  --html <saida> gera um relatorio HTML (tabela, Gantt em SVG, caminhos criticos)
+  --resumo       nao lista as tarefas nem os caminhos criticos (so os conta)
+  --atraso ID k  simula a tarefa ID atrasar k unidades (k inteiro >= 0): novo prazo,
+                 caminhos criticos antes e depois; o planejamento nao e alterado
+[saida 2]
+
+================================================================
+$ ./build/ProjetoApp Testes/exemplo_enunciado.txt --atraso D 3 --gantt
+================================================================
+Uso: ProjetoApp <arquivo> [--resumo | --gantt | --html <saida.html>]
+     ProjetoApp <arquivo> --atraso <ID> <k> [--resumo]
+  (sem opcao)    relatorio: tabela ordenada por ES, totais e todos os caminhos criticos
+  --gantt        relatorio + diagrama de Gantt em texto
+  --html <saida> gera um relatorio HTML (tabela, Gantt em SVG, caminhos criticos)
+  --resumo       nao lista as tarefas nem os caminhos criticos (so os conta)
+  --atraso ID k  simula a tarefa ID atrasar k unidades (k inteiro >= 0): novo prazo,
+                 caminhos criticos antes e depois; o planejamento nao e alterado
+[saida 2]
+
+================================================================
+$ ./build/ProjetoApp Testes/exemplo_enunciado.txt --atraso D 3 --resumo 1<arquivo_somente_leitura
+================================================================
+[saida 6]

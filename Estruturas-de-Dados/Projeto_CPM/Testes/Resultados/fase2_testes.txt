@@ -1,0 +1,91 @@
+# gerado por: mingw32-make clean executar-testes  (2026-12-05 11:30, gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 14.2.0)
+mkdir -p build
+"gcc" -std=c11 -Wall -Wextra -Wpedantic -O0 -g Testes/Unitarios/testeAssinaturas.c -o build/testeAssinaturas.exe
+"gcc" -std=c11 -Wall -Wextra -Wpedantic -O0 -g Testes/Unitarios/testeLista.c -o build/testeLista.exe
+"gcc" -std=c11 -Wall -Wextra -Wpedantic -O0 -g Testes/Unitarios/testeFilaPilha.c -o build/testeFilaPilha.exe
+"gcc" -std=c11 -Wall -Wextra -Wpedantic -O0 -g Testes/Unitarios/testeHash.c -o build/testeHash.exe
+"gcc" -std=c11 -Wall -Wextra -Wpedantic -O0 -g Testes/Unitarios/testeGrafo.c -o build/testeGrafo.exe
+Teste de assinaturas (N1)
+  ponteiros para funcao com os tipos declarados                  OK    (5 verificacoes)
+  chamadas no estilo original (retorno ignorado) continuam validas OK    (3 verificacoes)
+== testeAssinaturas: 8 verificacoes aprovadas, 0 falhas ==
+
+Teste da lista (Cap3)
+  criacao e destruicao de lista vazia                            OK    (3 verificacoes)
+  inclusao no fim, inicio, meio e ordenada                       OK    (8 verificacoes)
+  exclusao (correcao do ponteiro ultimo)                         OK    (8 verificacoes)
+  criarListaComTamanho e destruirListaInfo                       OK    (4 verificacoes)
+  falhas de alocacao (simuladas)                                 OK    (7 verificacoes)
+  duplicarLista e duplicarListaInfo (N3)                         OK    (11 verificacoes)
+    250.000 inclusoes: 0.1061 s | 1.000.000 inclusoes: 0.3155 s | razao 2.97 (linear ~4, quadratico ~16)
+  insercao no fim O(1): 250.000 x 1.000.000 nohs                 OK    (2 verificacoes)
+    destruirLista(1.000.000): 0.2445 s
+  destruicao iterativa de 1.000.000 de nohs (-O0)                OK    (2 verificacoes)
+    alocacoes: 1250201, liberacoes: 1250201, falhas simuladas: 32
+  verificador de memoria                                         OK    (2 verificacoes)
+== testeLista: 47 verificacoes aprovadas, 0 falhas ==
+
+Teste da fila e da pilha (Cap4)
+  fila: ordem FIFO                                               OK    (7 verificacoes)
+  pilha: ordem LIFO (topo no inicio da lista)                    OK    (9 verificacoes)
+    pilha: 0.5853 s | fila: 0.5583 s (1.000.000 inclusoes + 1.000.000 remocoes)
+  custo O(1): 1.000.000 de operacoes em cada estrutura           OK    (3 verificacoes)
+  falhas de alocacao (simuladas)                                 OK    (6 verificacoes)
+    alocacoes: 2002022, liberacoes: 2002022, falhas simuladas: 6
+  verificador de memoria                                         OK    (2 verificacoes)
+== testeFilaPilha: 27 verificacoes aprovadas, 0 falhas ==
+
+Teste da tabela hash (Hash)
+  criacao, parametros invalidos e destruicao da tabela vazia     OK    (5 verificacoes)
+  inclusao, busca de existentes e inexistentes, redimensionamento OK    (7 verificacoes)
+  identificadores duplicados                                     OK    (3 verificacoes)
+  exclusao                                                       OK    (8 verificacoes)
+  colisoes forcadas (funcao hash constante)                      OK    (7 verificacoes)
+  propriedade das infos (destruirTabelaHash x destruirTabelaHashInfo) OK    (4 verificacoes)
+    cenario com 189 alocacoes; cada uma delas foi forcada a falhar
+  falhas de alocacao em todas as posicoes possiveis              OK    (3 verificacoes)
+    baldes: 147455 | carga: 0.678 | baldes ocupados: 81503 | media por balde ocupado: 1.23 | maior balde: 3
+  distribuicao com 100.000 identificadores "T0".."T99999"        OK    (2 verificacoes)
+    alocacoes: 300494, liberacoes: 300494, falhas simuladas: 189
+  verificador de memoria                                         OK    (2 verificacoes)
+== testeHash: 41 verificacoes aprovadas, 0 falhas ==
+
+Teste do grafo (Cap6)
+  [com hash] grafo vazio                                         OK    (6 verificacoes)
+  [com hash] grafo com um unico vertice (e laco)                 OK    (13 verificacoes)
+  [com hash] exemplo do enunciado: arestas dirigidas e graus     OK    (12 verificacoes)
+  [com hash] operacoes herdadas continuam funcionando            OK    (5 verificacoes)
+  [com hash] buscarVerticesIncidentes via predecessores (N4)     OK    (8 verificacoes)
+    existeCaminho(A, F): 14 alocacoes; cada uma foi forcada a falhar
+  [com hash] existeCaminho sem vazamentos (N3)                   OK    (10 verificacoes)
+    getCaminho(A, F): 28 alocacoes; cada uma foi forcada a falhar
+  [com hash] getCaminho sem vazamentos (N3)                      OK    (13 verificacoes)
+    getCaminho(A, X) em grafo ciclico: 19 alocacoes; cada uma forcada a falhar
+    getCaminho(Y, A) em grafo ciclico: 5 alocacoes; cada uma forcada a falhar
+    grafo aleatorio 25 vertices / 40 arestas: 393 pares com caminho, 232 sem
+  [com hash] getCaminho em grafos ciclicos e com lacos (N5)      OK    (15 verificacoes)
+  [com hash] grafo com ciclos (somente representacao)            OK    (11 verificacoes)
+  [com hash] destruirGrafo liberando tambem os ids               OK    (2 verificacoes)
+    cenario com 72 alocacoes; cada uma delas foi forcada a falhar
+  [com hash] falha de alocacao em cada posicao possivel          OK    (3 verificacoes)
+  [sem hash] grafo vazio                                         OK    (6 verificacoes)
+  [sem hash] grafo com um unico vertice (e laco)                 OK    (13 verificacoes)
+  [sem hash] exemplo do enunciado: arestas dirigidas e graus     OK    (12 verificacoes)
+  [sem hash] operacoes herdadas continuam funcionando            OK    (5 verificacoes)
+  [sem hash] buscarVerticesIncidentes via predecessores (N4)     OK    (8 verificacoes)
+    existeCaminho(A, F): 14 alocacoes; cada uma foi forcada a falhar
+  [sem hash] existeCaminho sem vazamentos (N3)                   OK    (10 verificacoes)
+    getCaminho(A, F): 28 alocacoes; cada uma foi forcada a falhar
+  [sem hash] getCaminho sem vazamentos (N3)                      OK    (13 verificacoes)
+    getCaminho(A, X) em grafo ciclico: 19 alocacoes; cada uma forcada a falhar
+    getCaminho(Y, A) em grafo ciclico: 5 alocacoes; cada uma forcada a falhar
+    grafo aleatorio 25 vertices / 40 arestas: 393 pares com caminho, 232 sem
+  [sem hash] getCaminho em grafos ciclicos e com lacos (N5)      OK    (15 verificacoes)
+  [sem hash] grafo com ciclos (somente representacao)            OK    (11 verificacoes)
+  [sem hash] destruirGrafo liberando tambem os ids               OK    (2 verificacoes)
+    cenario com 38 alocacoes; cada uma delas foi forcada a falhar
+  [sem hash] falha de alocacao em cada posicao possivel          OK    (3 verificacoes)
+    alocacoes: 203795, liberacoes: 203795, falhas simuladas: 250, ainda vivos: 0
+  verificador de memoria                                         OK    (2 verificacoes)
+== testeGrafo: 198 verificacoes aprovadas, 0 falhas ==
+

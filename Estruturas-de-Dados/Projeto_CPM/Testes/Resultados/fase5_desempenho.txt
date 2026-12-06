@@ -1,0 +1,60 @@
+"gcc" -std=c11 -Wall -Wextra -Wpedantic -O2 Ferramentas/desempenhoCPM.c -o build/desempenhoCPM.exe
+./build/GeradorProjeto.exe 1000 build/projeto_1000.txt
+build/projeto_1000.txt: 1000 tarefas, 2994 dependencias
+./build/GeradorProjeto.exe 10000 build/projeto_10000.txt
+build/projeto_10000.txt: 10000 tarefas, 29994 dependencias
+./build/GeradorProjeto.exe 50000 build/projeto_50000.txt
+build/projeto_50000.txt: 50000 tarefas, 149994 dependencias
+./build/desempenhoCPM.exe 1000 10000 50000 100000
+CPM: ES, EF, LS, LF e folgas (mediana de 5 repeticoes, segundos; -O2)
+
+A) etapas do programa
+       V        E  carregar      kahn       cpm    liberar cpm us/(V+E)     total  criticas
+    1000     2994    0.0052    0.0002    0.0002   0.000000       0.0396       188        33
+   10000    29994    0.1109    0.0076    0.0126   0.000174       0.3159       280        45
+   50000   149994    0.9372    0.0753    0.1036   0.000323       0.5181       371        62
+  100000   299994    2.1424    0.1635    0.2215   0.000689       0.5538       378        56
+
+B) etapas do CPM chamadas separadamente
+       V        E   validar       ida     volta    folgas ida us/(V+E) volta us/(V+E)
+    1000     2994    0.0001    0.0000    0.0001  0.000001      0.0114      0.0140
+   10000    29994    0.0032    0.0016    0.0032  0.000036      0.0398      0.0806
+   50000   149994    0.0419    0.0249    0.0384  0.000232      0.1246      0.1921
+  100000   299994    0.0830    0.0454    0.0787  0.000582      0.1135      0.1968
+./build/ProjetoApp.exe build/projeto_100000.txt --resumo
+Projeto carregado com sucesso!
+
+Tarefas: 100000
+Dependencias: 299994
+Tempo de carregamento: 1.8096 s (tarefas 0.5333 s, dependencias 1.2764 s)
+Tempo da ordenacao topologica: 0.1948 s
+
+Ordenacao topologica (100000 tarefas; listagem abreviada):
+T1 -> T2 -> T3 -> T4 -> T10 -> T5 -> T6 -> T7 -> T8 -> ... -> T88078
+
+Projeto viavel: nenhuma dependencia circular.
+
+Tempo do CPM: 0.2334 s
+
+Resultado CPM (resumo):
+
+Duracao total: 378 unidades de tempo
+Tarefas criticas: 56
+Tarefas nao criticas: 99944
+
+=== segunda rodada (mesmo codigo, logo em seguida) ===
+CPM: ES, EF, LS, LF e folgas (mediana de 5 repeticoes, segundos; -O2)
+
+A) etapas do programa
+       V        E  carregar      kahn       cpm    liberar cpm us/(V+E)     total  criticas
+    1000     2994    0.0094    0.0003    0.0003   0.000044       0.0652       188        33
+   10000    29994    0.0856    0.0057    0.0073   0.000225       0.1835       280        45
+   50000   149994    0.8636    0.0630    0.0876   0.000418       0.4382       371        62
+  100000   299994    2.0231    0.1542    0.2021   0.000646       0.5053       378        56
+
+B) etapas do CPM chamadas separadamente
+       V        E   validar       ida     volta    folgas ida us/(V+E) volta us/(V+E)
+    1000     2994    0.0001    0.0001    0.0001  0.000002      0.0190      0.0199
+   10000    29994    0.0021    0.0011    0.0016  0.000026      0.0281      0.0398
+   50000   149994    0.0373    0.0186    0.0349  0.000248      0.0928      0.1746
+  100000   299994    0.0818    0.0471    0.0730  0.000565      0.1178      0.1826

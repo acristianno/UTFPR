@@ -1,0 +1,32 @@
+## Gerado em 2026-12-05, mingw32-make desempenho-relatorio (Windows 11, GCC 14.2, -O2)
+Relatorio (Fase 7): ordenacao por ES com Heap Binario, relatorio, Gantt texto e HTML/SVG
+mediana de 5 repeticoes, segundos; -O2; saidas escritas em arquivos de build/ (escrita incluida)
+
+entrada                  V       E | carregar     kahn      cpm contagem | preparar construir  extrair  ordenar   us/V |    texto    gantt     html
+projeto_1000          1000    2994 |   0.0081   0.0002   0.0002   0.0001 |  0.00001  0.00001  0.00019  0.00023  0.229 |   0.0044   0.0087   0.0194
+                   comparacoes: construir 1.00 V (<= 2V), extrair 1.51 V log2 V (<= 2); us/(V+E): kahn 0.060 cpm 0.053
+                   arquivos: texto 75501 B, Gantt 98554 B, HTML 408477 B; caminhos criticos 1; us/V: texto 4.387 Gantt 8.682 HTML 19.419
+
+projeto_10000        10000   29994 |   0.0791   0.0040   0.0043   0.0022 |  0.00009  0.00009  0.00197  0.00222  0.222 |   0.0180   0.0176   0.0943
+                   comparacoes: construir 1.00 V (<= 2V), extrair 1.63 V log2 V (<= 2); us/(V+E): kahn 0.100 cpm 0.107
+                   arquivos: texto 760664 B, Gantt 990565 B, HTML 4108382 B; caminhos criticos 4; us/V: texto 1.802 Gantt 1.764 HTML 9.434
+
+projeto_50000        50000  149994 |   0.8950   0.0749   0.0958   0.0404 |  0.00254  0.00084  0.02101  0.02431  0.486 |   0.1880   0.2036   0.8399
+                   comparacoes: construir 1.01 V (<= 2V), extrair 1.68 V log2 V (<= 2); us/(V+E): kahn 0.374 cpm 0.479
+                   arquivos: texto 3839782 B, Gantt 4959180 B, HTML 20771499 B; caminhos criticos 1; us/V: texto 3.761 Gantt 4.071 HTML 16.797
+
+projeto_100000      100000  299994 |   1.9784   0.1530   0.2062   0.0951 |  0.00525  0.00184  0.04804  0.05548  0.555 |   0.3826   0.3396   1.7643
+                   comparacoes: construir 1.01 V (<= 2V), extrair 1.70 V log2 V (<= 2); us/(V+E): kahn 0.383 cpm 0.515
+                   arquivos: texto 7789739 B, Gantt 10014437 B, HTML 41604189 B; caminhos criticos 1; us/V: texto 3.826 Gantt 3.396 HTML 17.643
+
+cadeia 100k         100000   99999 |   0.3626   0.0426   0.0199   0.0241 |  0.00266  0.00100  0.03141  0.03449  0.345 |   0.2798   0.2132   1.1902
+                   comparacoes: construir 1.00 V (<= 2V), extrair 1.70 V log2 V (<= 2); us/(V+E): kahn 0.213 cpm 0.099
+                   arquivos: texto 8189276 B, Gantt 9800689 B, HTML 38792004 B; caminhos criticos 1; us/V: texto 2.798 Gantt 2.132 HTML 11.902
+
+cadeia 100k INTMAX  100000   99999 |   0.3630   0.0448   0.0214   0.0258 |  0.00257  0.00085  0.03116  0.03546  0.355 |   0.3333   0.2297   1.3050
+                   comparacoes: construir 1.00 V (<= 2V), extrair 1.70 V log2 V (<= 2); us/(V+E): kahn 0.224 cpm 0.107
+                   arquivos: texto 13389346 B, Gantt 9800725 B, HTML 46544955 B; caminhos criticos 1; us/V: texto 3.333 Gantt 2.297 HTML 13.050
+
+ordenar = ordenarTarefasES completo (preparar + construir + extrair + liberacoes);
+preparar/construir/extrair: as mesmas etapas reproduzidas separadamente.
+texto inclui a enumeracao (escrita) de todos os caminhos criticos.

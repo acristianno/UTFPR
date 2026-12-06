@@ -1,0 +1,42 @@
+./build/desempenhoOrdenacao.exe 1000 10000 50000 100000
+Ordenacao topologica e ciclos (mediana de 5 repeticoes, segundos; -O2)
+
+A) DAG gerado
+       V        E   carregar       kahn    liberar kahn us/(V+E)
+    1000     2994     0.0069     0.0002   0.000000       0.0506
+   10000    29994     0.0834     0.0061   0.000000       0.1534
+   50000   149994     0.7994     0.0635   0.000001       0.3174
+  100000   299994     1.8989     0.1464   0.000011       0.3660
+
+B1) DAG gerado + aresta de retorno ultima -> T1 (grafo inteiro bloqueado)
+       V        E      total      ciclo      kahn*    liberar  ordenados  |ciclo|
+    1000     2995     0.0000   0.000001     0.0000   0.000000          0       13
+   10000    29995     0.0008   0.000006     0.0008   0.000001          0       11
+   50000   149995     0.0070   0.000019     0.0070   0.000001          0       23
+  100000   299995     0.0154   0.000037     0.0154   0.000002          0       10
+
+B2) DAG gerado + aresta de retorno ultima -> seu predecessor (bloqueio no fim)
+       V        E      total      ciclo      kahn*    liberar  ordenados  |ciclo|
+    1000     2995     0.0003   0.000007     0.0003   0.000000        998        2
+   10000    29995     0.0059   0.000119     0.0058   0.000002       9998        2
+   50000   149995     0.0645   0.001282     0.0632   0.000001      49998        2
+  100000   299995     0.1643   0.003140     0.1612   0.000021      99996        2
+
+C) anel de V vertices (todos no ciclo, E = V)
+       V        E  construir      total      ciclo      kahn*    liberar  |ciclo|
+    1000     1000     0.0016     0.0001     0.0000     0.0000   0.000000     1000
+   10000    10000     0.0192     0.0013     0.0006     0.0007   0.000001    10000
+   50000    50000     0.1324     0.0123     0.0080     0.0043   0.000003    50000
+  100000   100000     0.3721     0.0285     0.0175     0.0110   0.000101   100000
+./build/ProjetoApp.exe build/projeto_100000.txt --resumo
+Projeto carregado com sucesso!
+
+Tarefas: 100000
+Dependencias: 299994
+Tempo de carregamento: 1.6788 s (tarefas 0.4811 s, dependencias 1.1977 s)
+Tempo da ordenacao topologica: 0.1494 s
+
+Ordenacao topologica (100000 tarefas; listagem abreviada):
+T1 -> T2 -> T3 -> T4 -> T10 -> T5 -> T6 -> T7 -> T8 -> ... -> T88078
+
+Projeto viavel: nenhuma dependencia circular.

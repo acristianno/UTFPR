@@ -1,0 +1,3 @@
+# Preserva os bytes exatos dos arquivos (CRLF nas bibliotecas, LF nos modulos,
+# Latin-1 em alguns headers herdados): sem conversao de fim de linha pelo git.
+* -text

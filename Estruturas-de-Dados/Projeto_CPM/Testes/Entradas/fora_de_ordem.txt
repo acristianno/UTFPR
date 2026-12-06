@@ -1,0 +1,7 @@
+# exemplo do enunciado com as tarefas declaradas fora de ordem
+F ; Testes e entrega ; 1 ; E
+D ; Instalacao da rede ; 2 ; A,B
+E ; Implementacao ; 3 ; C,D
+A ; Levantamento de requisitos ; 3 ;
+C ; Projeto do sistema ; 4 ; A
+B ; Compra de equipamentos ; 2 ;
