@@ -1,4 +1,0 @@
-# erro: a tarefa D depende de X, que nao existe
-A ; Levantamento de requisitos ; 3 ;
-B ; Compra de equipamentos ; 2 ;
-D ; Instalacao da rede ; 2 ; A,X

@@ -1,4 +1,0 @@
-# autodependencia: B depende de si mesma (detectada pelo Kahn, Fase 4)
-A ; Inicio ; 1 ;
-B ; Tarefa circular ; 2 ; A,B
-C ; Depois de B ; 1 ; B

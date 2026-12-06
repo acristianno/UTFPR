@@ -1,6 +1,0 @@
-# ciclo B -> C -> D -> B; E esta bloqueada pelo ciclo, mas nao pertence a ele
-A ; Inicio ; 1 ;
-B ; Etapa B ; 2 ; A,D
-C ; Etapa C ; 2 ; B
-D ; Etapa D ; 2 ; C
-E ; Bloqueada ; 1 ; D
