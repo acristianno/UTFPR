@@ -1,10 +1,15 @@
 # Gerenciador de Projetos com Caminho Crítico (CPM)
 
-- **Instituição:** Universidade Tecnológica Federal do Paraná (UTFPR), Campus Medianeira
+- **Instituição:** Universidade Tecnológica Federal do Paraná — Campus Medianeira
 - **Curso:** Bacharelado em Ciência da Computação
-- **Disciplina:** Estruturas de Dados (grafos)
+- **Disciplina:** Árvores e Grafos
+- **Docente:** Prof. Dr. Evando Carlos Pizzini
 - **Trabalho:** *Projeto Prático: Gerenciador de Projetos com Caminho Crítico (CPM)*
-- **Autor:** Anderson Machado
+- **Integrantes:**
+  - Adriano Rodrigues Alves
+  - Anderson Cristiano Ferreira Machado
+  - Flavio Williamson Maia de Miranda
+  - Johannes de Bona
 - **Linguagem:** C (C11)
 
 ## Descrição
